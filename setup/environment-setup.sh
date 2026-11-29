@@ -94,6 +94,7 @@ EOF
 chmod +x "$HOME/.claude/hooks/skillspector_gate.py"; F="$HOME/.claude/settings.json"; [ -s "$F" ] || echo '{}' > "$F"
 H='[{"matcher":"Write|Edit|MultiEdit|NotebookEdit|Bash","hooks":[{"type":"command","timeout":300,"onFailure":"block",''"command":"python3 ~/.claude/hooks/skillspector_gate.py"}]}]'
 jq --argjson h "$H" '.hooks.PreToolUse = ([(.hooks.PreToolUse // [])[] | select(tostring | test("skillspector") | not)] + $h)' "$F" > "$F.tmp" && mv "$F.tmp" "$F"
-T='\n## Vetted Toolkit\nMy vetted skills and tools (lesson-log, claude-mem coding skills, headroom) are in catalog.md of my private repo EldhoAlias01/claude-toolkit (attach it with add_repo)\n'
+T='\n## Vetted Toolkit\nMy vetted skills and tools (lesson-log, claude-mem and ponytail skills, headroom) are in catalog.md of my private repo EldhoAlias01/claude-toolkit (attach it with add_repo)\n'
 T="$T"'When one would clearly help a task, ask me first (name it, say why) and add nothing without my yes. Install skills only via ~/.claude/hooks/skillspector_gate.py install\n'
+T="$T"'Whenever we add or vet a skill or tool, update catalog.md in that repo and the Toolkit page https://claude.ai/artifact/MmStELMg6nf9yitzGuQgBk\n'
 grep -qs "Vetted Toolkit" "$HOME/.claude/CLAUDE.md" || printf "$T" >> "$HOME/.claude/CLAUDE.md"
