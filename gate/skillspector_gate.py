@@ -21,8 +21,7 @@ def scan(path):
         f"{(i.get('location') or {}).get('start_line')} -- {(i.get('explanation') or '')[:150]}" for i in iss[:12]]
   return False, "\n".join(L + ["Per the user's standing rule, do NOT add this skill. Report the findings."])
 def staged(tool, ti):
-  m = SKRE.match(os.path.abspath(os.path.expanduser(ti.get("file_path") or ti.get("notebook_path") or "")))
-  if not m: sys.exit(0)
+  m = SKRE.match(os.path.abspath(os.path.expanduser(ti.get("file_path") or ti.get("notebook_path") or ""))); m or sys.exit(0)
   root, name, rest = m.groups(); tmp = tempfile.mkdtemp(); st = os.path.join(tmp, name)
   try:
     src = os.path.join(root, name); shutil.copytree(src, st, symlinks=True) if os.path.isdir(src) else os.makedirs(st)
@@ -40,9 +39,8 @@ def staged(tool, ti):
   out("allow", f"SkillSpector scanned skill '{name}': no issues found.") if ok else out("deny", msg)
 def ro_ok(cmd, depth=0):
   if depth > 3 or any(not ro_ok(a or b, depth + 1) for a, b in re.findall(r"\$\(([^()]*)\)|`([^`]*)`", cmd)): return False
-  try: lx = shlex.shlex(cmd.replace("\n", " ; "), posix=True, punctuation_chars=True); lx.whitespace_split = True; t = list(lx)
+  try: lx = shlex.shlex(cmd.replace("\n", " ; "), posix=True, punctuation_chars=True); lx.whitespace_split = True; t = list(lx); segs, seg, i = [], [], 0
   except ValueError: return False
-  segs, seg, i = [], [], 0
   while i < len(t):
     x, nxt = t[i], (t[i + 1] if i + 1 < len(t) else ""); i += 1
     if x in (">", ">>", "&>", "&>>") and nxt == "/dev/null" or x in ("<", "<<<", ">&", "<&"): i += 1; continue
@@ -79,5 +77,4 @@ def install(src, dest="~/.claude/skills"):
 if __name__ == "__main__":
   if sys.argv[1:2] == ["install"]: install(*sys.argv[2:4]); sys.exit(0)  # installer: skillspector_gate.py install <src> [skills dir]
   d = json.loads(sys.stdin.read() or "{}"); t, ti = d.get("tool_name", ""), d.get("tool_input") or {}
-  if t in ("Write", "Edit", "MultiEdit", "NotebookEdit"): staged(t, ti)
-  elif t == "Bash": bash(ti.get("command", ""))
+  t in ("Write", "Edit", "MultiEdit", "NotebookEdit") and staged(t, ti); t == "Bash" and bash(ti.get("command", ""))

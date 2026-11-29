@@ -13,6 +13,7 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - SkillSpector + skill gate: installed by the environment setup script (`setup/environment-setup.sh` here is a copy).
   If missing, tell the user the setup script did not run.
 - egm plugin: installed by the same setup script at a pinned commit (see "Plugins" below). Use it for coding tasks without asking.
+- claude-code-setup plugin: installed by the same setup script, checked against a pinned commit (see "Plugins" below).
 
 ## Skills (install on request)
 
@@ -56,8 +57,8 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Contents: 1 skill, `claude-automation-recommender`. Read-only by its own instructions, but it may use Bash for analysis. No hooks, no MCP servers. About 140 tokens added to every session.
 - Source: `anthropics/claude-plugins-official` at commit `0fbfda5a91f4adc311daca25acc99132f40f0b6e`, plugin `claude-code-setup` v1.0.0.
 - Scan result when vetted: 13 findings (score 100), all judged false positives: a table recommending that `.env` and secret files be protected, a heading, `claude -p` documentation examples, and example tools it recommends.
-- The user made an explicit exception and asked for the install. It is not in the setup script, so it lasts only in the container where it was installed.
-- Install (only when the user asks you to run it): `claude plugin marketplace add anthropics/claude-plugins-official`, then check `git -C ~/.claude/plugins/marketplaces/claude-plugins-official rev-parse HEAD`. If it differs from the commit above, diff `plugins/claude-code-setup` against that commit; if the plugin changed, stop and tell the user it needs a new scan. Otherwise: `claude plugin install claude-code-setup@claude-plugins-official`. It loads in the next session.
+- The user made an explicit exception and asked for the install.
+- Always installed: the environment setup script adds the official marketplace from GitHub (the name `claude-plugins-official` can't be used from a local copy), fetches the commit above, and installs only if `plugins/claude-code-setup` is identical to it. If the plugin changed, it prints "claude-code-setup not installed": tell the user it needs a new scan.
 
 ## Command-line tools (install on request)
 
