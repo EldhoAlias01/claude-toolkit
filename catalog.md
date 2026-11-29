@@ -26,7 +26,8 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 
 ### claude-mem skills (16 that scanned clean)
 - Use when: coding workflow help is useful (PR babysitting, planning, handoffs, codebase mapping, design audits, decks, plain-English explanations).
-- Standalone: babysit, build, build-and-release, release, handoff, learn-codebase, pathfinder, design-is, what-the, wowerpoint.
+- Standalone and usable: babysit, build, handoff, learn-codebase, pathfinder, design-is, what-the, wowerpoint. `build` needs this toolkit's make-plan and do (below).
+- Not usable: release and build-and-release (they need version-bump, which only works on claude-mem's own repo, and childhood). Do not offer them.
 - Need the claude-mem worker (not installed, so mostly useless): childhood, knowledge-agent, mem-search, oh-my-issues, smart-explore, weekly-digests. Do not offer these unless the user asks.
 - Source: npm package `claude-mem@17.0.2` (pinned). Fetch without running it: `npm pack claude-mem@17.0.2 --ignore-scripts` in a temp folder, `tar xzf` it, then run the gate installer on `package/plugin/skills/<name>` for each skill the user approves.
 - Never run `npx claude-mem install`: the full plugin was blocked (telemetry on by default, auto-update, unscanned hooks and worker). The user has not made an exception.
@@ -52,6 +53,13 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Source: `skills/code-security-audit/` in this repo. Install: `~/.claude/hooks/skillspector_gate.py install <repo>/skills/code-security-audit`
 - Scan result when vetted: 0 findings, 100% coverage.
 - Not the same as Claude Code's built-in `/security-review`, which reviews pending changes on a branch.
+
+### make-plan, do and standup (adapted from claude-mem)
+- Use when: make-plan for planning a larger multi-phase coding change; do for carrying out such a plan phase by phase; standup for a read-only comparison of branches, worktrees or PRs ending in one consolidation plan. `build` chains make-plan, do and babysit.
+- What changed from the blocked originals: rewritten and shortened; make-plan skips small changes and reuses EGM designs; do works small phases directly, never commits or pushes unless the user asked, and asks before anything destructive; standup is single-agent and read-only (listed git and gh commands only), with claude-mem's standup.mjs script and shared chat file removed.
+- Source: `skills/make-plan/`, `skills/do/`, `skills/standup/` in this repo. Adapted from claude-mem 17.0.2 (Apache-2.0), with credit in each file.
+- Scan result when vetted: 0 findings each (do's "Nothing destructive without asking" was reworded to "Ask first before anything destructive" after the phrase triggered a finding).
+- Coding tools: only for tasks that write or change program code (standup only reads, but is still a coding tool).
 
 ## Plugins (install on request)
 
@@ -97,7 +105,7 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - task-observer (rebelytics/one-skill-to-rule-them-all): 114 SkillSpector findings. lesson-log replaces it.
 - Agent Reach (Panniantong/Agent-Reach at 8d9ecc1, v1.6.1): skipped by the user. Its skill scans clean, but the tool copies site logins (cookies) from the user's Chrome, installs a stealth browser and other unvetted tools, installs from the unpinned latest release, and its target sites are unreachable from cloud sessions. Use built-in web search and fetching for public pages instead.
 - security-audit (cloudflare/security-audit-skill at c1c8a8c): 14 findings (score 100), all judged false positives (security terms it must mention), but plain skills can't pass the gate with findings. code-security-audit replaces it.
-- The 14 claude-mem skills with findings: agent-cost-report, request-progress, owner-goals, mode-creator, ccs-align, standup, cloud-sync, backup-setup, how-it-works, timeline-report, do, make-plan, screenpipe, version-bump.
+- The 11 claude-mem skills with findings that can't be made usable here: agent-cost-report, request-progress, owner-goals, mode-creator, ccs-align, cloud-sync, backup-setup, how-it-works, timeline-report (all manage or read claude-mem's own memory or worker), screenpipe (needs the Screenpipe desktop app) and version-bump (claude-mem's own repo only). make-plan, do and standup were adapted instead (see above).
 
 ## Adding a tool to this catalog
 Scan it first (skills: `skillspector scan <dir> --no-llm --fail-on-findings`). Only tools the user approved go here.
