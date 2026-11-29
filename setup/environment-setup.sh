@@ -29,6 +29,19 @@ F="$HOME/.claude/settings.json"; [ -s "$F" ] || echo '{}' > "$F"
 H='[{"matcher":"Write|Edit|MultiEdit|NotebookEdit|Bash","hooks":[{"type":"command","timeout":300,"onFailure":"block",''"command":"python3 ~/.claude/hooks/skillspector_gate.py"}]}]'
 jq --argjson h "$H" '.hooks.PreToolUse = ([(.hooks.PreToolUse // [])[] | select(tostring | test("skillspector") | not)] + $h)' "$F" > "$F.tmp" && mv "$F.tmp" "$F"
 
+# 3b. Advisor strategy: Sonnet as the main model, Opus as the advisor, and a read-only Explore agent on Haiku.
+jq '.model = "sonnet" | .advisorModel = "opus"' "$F" > "$F.tmp" && mv "$F.tmp" "$F"
+mkdir -p "$HOME/.claude/agents" && cat > "$HOME/.claude/agents/explore.md" <<'AGENT'
+---
+name: Explore
+description: Fast read-only search agent. Use it to find files, search code and read web pages before making changes.
+tools: Read, Glob, Grep, WebFetch, WebSearch
+model: haiku
+---
+
+You search and read. You never edit files. Answer with the file paths, line numbers and short excerpts that matter, and keep it brief.
+AGENT
+
 # 4. EGM plugin (Google), fetched at the scanned commit.
 E=46933754e63c0424daa9c270d7e0734245d79560
 if ! claude plugin list 2>/dev/null | grep -q egm@egm; then

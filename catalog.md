@@ -15,6 +15,7 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - egm plugin: installed by the same setup script at a pinned commit (see "Plugins" below). Use it for coding tasks without asking.
 - claude-code-setup plugin: installed by the same setup script, checked against a pinned commit (see "Plugins" below).
 - unslop plugin: installed by the same setup script at a pinned commit (see "Plugins" below).
+- Explore agent (`~/.claude/agents/explore.md`): written by the setup script. A read-only search agent on Haiku (Read, Glob, Grep, WebFetch, WebSearch) that replaces the built-in Explore agent. The same step sets `model` to sonnet and `advisorModel` to opus (the user's advisor strategy).
 
 ## Skills (install on request)
 
