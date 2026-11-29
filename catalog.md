@@ -14,6 +14,7 @@ then clone it as that tool's result says. Skill sources below are paths inside t
   If missing, tell the user the setup script did not run.
 - egm plugin: installed by the same setup script at a pinned commit (see "Plugins" below). Use it for coding tasks without asking.
 - claude-code-setup plugin: installed by the same setup script, checked against a pinned commit (see "Plugins" below).
+- unslop plugin: installed by the same setup script at a pinned commit (see "Plugins" below).
 
 ## Skills (install on request)
 
@@ -80,7 +81,7 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Source: `heydamir/unslop` at commit `620163eedb3529d9cd23a3994ed8d287d06f760d` (CC-BY-4.0).
 - Scan result when vetted: score 45, 4 findings, all judged false positives (an image that can't be text-scanned, no declared tool scope, the scripts' unpinned `npx playwright` hint).
 - The user made an explicit exception to install the full plugin.
-- Install (only when the user asks you to run it): fetch the commit above into `/opt/unslop` (`git init`, `git fetch --depth 1 <repo> <commit>`, `git checkout FETCH_HEAD`), then `claude plugin marketplace add /opt/unslop` and `claude plugin install unslop@heydamir`. Never install from the latest version. It loads in the next session.
+- Always installed: the environment setup script fetches exactly the commit above into `/opt/unslop` and installs it as `unslop@heydamir`. If it prints "unslop install failed", tell the user. Never install from the latest version.
 
 ## Command-line tools (install on request)
 

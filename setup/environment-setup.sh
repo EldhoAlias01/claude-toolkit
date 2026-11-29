@@ -44,7 +44,14 @@ if ! claude plugin list 2>/dev/null | grep -q claude-code-setup@; then
   claude plugin install claude-code-setup@claude-plugins-official >/dev/null || echo "claude-code-setup not installed"
 fi
 
-# 6. The Vetted Toolkit note in ~/.claude/CLAUDE.md.
+# 6. unslop plugin (Damir Sokolovsky), fetched at the scanned commit.
+U=620163eedb3529d9cd23a3994ed8d287d06f760d; UD="${UNSLOP_DIR:-/opt/unslop}"
+if ! claude plugin list 2>/dev/null | grep -q unslop@heydamir; then
+  rm -rf "$UD"; git init -q "$UD" && git -C "$UD" fetch -q --depth 1 https://github.com/heydamir/unslop $U && \
+  git -C "$UD" checkout -q FETCH_HEAD && claude plugin marketplace add "$UD" >/dev/null && claude plugin install unslop@heydamir >/dev/null || echo "unslop install failed"
+fi
+
+# 7. The Vetted Toolkit note in ~/.claude/CLAUDE.md.
 T='\n## Vetted Toolkit\nMy vetted skills and tools (lesson-log, claude-mem and ponytail skills, headroom) are in catalog.md of my repo EldhoAlias01/claude-toolkit (attach it with add_repo)\n'
 T="$T"'When one would clearly help a task, ask me first (name it, say why) and add nothing without my yes. Install skills only via ~/.claude/hooks/skillspector_gate.py install\n'
 T="$T"'Whenever we add or vet a skill or tool, update catalog.md in that repo and the Toolkit page https://claude.ai/artifact/MmStELMg6nf9yitzGuQgBk\n'
