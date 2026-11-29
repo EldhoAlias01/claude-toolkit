@@ -74,6 +74,14 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - The user made an explicit exception and asked for the install.
 - Always installed: the environment setup script adds the official marketplace from GitHub (the name `claude-plugins-official` can't be used from a local copy), fetches the commit above, and installs only if `plugins/claude-code-setup` is identical to it. If the plugin changed, it prints "claude-code-setup not installed": tell the user it needs a new scan.
 
+### unslop (Damir Sokolovsky, full plugin, user exception)
+- Use when: the user wants AI-looking UI (purple gradients, glows, emoji labels, generic layouts) redesigned with its own character, or asks to "unslop" a page or app.
+- Contents: 1 skill with about 12,000 words of reference notes, 5 example images and 3 scripts: `snapshot.mjs` saves a live site the user names into one local HTML file; `story.mjs` serves a story page on 127.0.0.1 and runs ffmpeg to render a before/after video. No hooks, no MCP servers. About 250 tokens added to every session. Site capture and video need Playwright and ffmpeg.
+- Source: `heydamir/unslop` at commit `620163eedb3529d9cd23a3994ed8d287d06f760d` (CC-BY-4.0).
+- Scan result when vetted: score 45, 4 findings, all judged false positives (an image that can't be text-scanned, no declared tool scope, the scripts' unpinned `npx playwright` hint).
+- The user made an explicit exception to install the full plugin.
+- Install (only when the user asks you to run it): fetch the commit above into `/opt/unslop` (`git init`, `git fetch --depth 1 <repo> <commit>`, `git checkout FETCH_HEAD`), then `claude plugin marketplace add /opt/unslop` and `claude plugin install unslop@heydamir`. Never install from the latest version. It loads in the next session.
+
 ## Command-line tools (install on request)
 
 ### headroom
