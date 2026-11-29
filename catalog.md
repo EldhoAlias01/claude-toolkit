@@ -12,6 +12,7 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 ## Always present (no action needed)
 - SkillSpector + skill gate: installed by the environment setup script (`setup/environment-setup.sh` here is a copy).
   If missing, tell the user the setup script did not run.
+- egm plugin: installed by the same setup script at a pinned commit (see "Plugins" below). Use it for coding tasks without asking.
 
 ## Skills (install on request)
 
@@ -43,8 +44,9 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Source: `google/elephant-goldfish-model` at commit `46933754e63c0424daa9c270d7e0734245d79560` (v0.1.1). "Not an officially supported Google product."
 - Scan result when vetted: 4 skills clean; egm-bootstrap (39), egm-review (32), egm-draft (30), egm-lite (7) flagged, all judged false positives (template comments, a config-path lookup, `disable-model-invocation`). The 10 agent prompt files were checked by hand: clean.
 - The user made an explicit exception to install the full plugin, because the clean skills don't work without the plugin's files.
-- Install (only when the user asks you to run it): `claude plugin marketplace add google/elephant-goldfish-model`, then check `git -C ~/.claude/plugins/marketplaces/egm rev-parse HEAD` equals the commit above. If it differs, stop and tell the user the plugin changed and needs a new scan. If it matches: `claude plugin install egm@egm`. It loads in the next session.
-- Known issue: its 10 reviewer agents did not register (`claude plugin details egm@egm` shows Agents (0)).
+- Always installed: the environment setup script fetches exactly the commit above into `/opt/egm` and installs it, so it is present in every new session. The user wants it used whenever a task involves coding, without asking first.
+- If it is missing (the setup script prints "EGM install failed"), tell the user. Reinstall only when the user asks, from the pinned commit, never from the latest version.
+- Its 10 reviewer agents load as `egm:egm-*` subagents once Claude Code restarts. `claude plugin details` reports Agents (0) for them; that count is wrong.
 
 ## Command-line tools (install on request)
 

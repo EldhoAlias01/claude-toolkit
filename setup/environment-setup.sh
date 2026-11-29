@@ -1,4 +1,4 @@
-export PATH="$HOME/.local/bin:$PATH"  # SkillSpector skill gate: every skill is scanned before it is added; any finding blocks it.
+export PATH="$HOME/.local/bin:/opt/node22/bin:$PATH"  # SkillSpector skill gate: every skill is scanned before it is added; any finding blocks it.
 if [ ! -x /opt/skillspector/.venv/bin/skillspector ]; then
   command -v uv >/dev/null || pip install -q uv; rm -rf /opt/skillspector; git clone -q --depth 1 https://github.com/NVIDIA/SkillSpector.git /opt/skillspector || true
   (cd /opt/skillspector && uv venv -q .venv && uv sync -q) || echo "SkillSpector install failed; skills will be blocked"; fi
@@ -22,9 +22,8 @@ def scan(path):
   iss, ra = d.get("issues") or [], d.get("risk_assessment") or {}
   if p.returncode == 0 and not iss: return True, "SkillSpector: no issues found."
   L = [f"SkillSpector blocked this skill: {len(iss)} issue(s), risk {ra.get('score')} {ra.get('severity')}."]
-  for i in iss[:12]:
-    lo = i.get("location") or {}; L.append(f"- [{i.get('severity')}] {i.get('id')} {i.get('pattern') or i.get('category')} "
-             f"@ {lo.get('file')}:{lo.get('start_line')} -- {(i.get('explanation') or '')[:150]}")
+  L += [f"- [{i.get('severity')}] {i.get('id')} {i.get('pattern') or i.get('category')} @ {(i.get('location') or {}).get('file')}:"
+        f"{(i.get('location') or {}).get('start_line')} -- {(i.get('explanation') or '')[:150]}" for i in iss[:12]]
   return False, "\n".join(L + ["Per the user's standing rule, do NOT add this skill. Report the findings."])
 def staged(tool, ti):
   m = SKRE.match(os.path.abspath(os.path.expanduser(ti.get("file_path") or ti.get("notebook_path") or "")))
@@ -62,11 +61,9 @@ def ro_ok(cmd, depth=0):
   return True
 def bash(cmd):
   if not re.search(r"\.claude/skills\b", cmd) or ro_ok(cmd): sys.exit(0)
-  try: a = [] if re.search(r"[;&|`$<>()\n]", cmd) else shlex.split(cmd)
-  except ValueError: a = []
+  a = [] if re.search(r"[;&|`$<>()\n'\"]", cmd) else cmd.split()
   if a and (os.path.basename(a[0]) == "skillspector" or os.path.basename(a[0]) == "skillspector_gate.py" and a[1:2] == ["install"]): sys.exit(0)
-  out("deny", "Blocked: this command may add files to a skills folder without a SkillSpector scan. "
-      f"Install skills with:\n  {ME} install <dir | .zip | git URL | SKILL.md> [skills dir]")
+  out("deny", f"Blocked: this command may add files to a skills folder without a SkillSpector scan. Install skills with:\n  {ME} install <dir|.zip|git URL|SKILL.md>")
 def install(src, dest="~/.claude/skills"):
   w = tempfile.mkdtemp(); s = os.path.join(w, "src")
   try:
@@ -78,8 +75,7 @@ def install(src, dest="~/.claude/skills"):
     man = sorted((os.path.join(r, f) for r, _, fs in os.walk(s) for f in fs if f.lower() == "skill.md"), key=len)
     if not man or os.path.dirname(man[0]).count(os.sep) > s.count(os.sep) + 1: sys.exit(f"No SKILL.md in {src}")
     nm = re.search(r"^name:\s*['\"]?([\w.-]+)", open(man[0]).read(), re.M)
-    name = nm.group(1) if nm else re.sub(r"\.(git|zip)$", "", os.path.basename(src.rstrip("/")))
-    if name in (".", "..") or not name: sys.exit("Could not determine a safe skill name.")
+    name = nm.group(1) if nm else re.sub(r"\.(git|zip)$", "", os.path.basename(src.rstrip("/"))); name.strip(".") or sys.exit("No safe skill name.")
     print(f"Scanning '{name}' with SkillSpector..."); ok, msg = scan(os.path.dirname(man[0])); print(msg)
     if not ok: sys.exit(f"BLOCKED: skill '{name}' was NOT installed.")
     t = os.path.join(os.path.expanduser(dest), name); os.path.exists(t) and sys.exit(f"{t} already exists; not overwriting.")
@@ -94,7 +90,11 @@ EOF
 chmod +x "$HOME/.claude/hooks/skillspector_gate.py"; F="$HOME/.claude/settings.json"; [ -s "$F" ] || echo '{}' > "$F"
 H='[{"matcher":"Write|Edit|MultiEdit|NotebookEdit|Bash","hooks":[{"type":"command","timeout":300,"onFailure":"block",''"command":"python3 ~/.claude/hooks/skillspector_gate.py"}]}]'
 jq --argjson h "$H" '.hooks.PreToolUse = ([(.hooks.PreToolUse // [])[] | select(tostring | test("skillspector") | not)] + $h)' "$F" > "$F.tmp" && mv "$F.tmp" "$F"
+E=46933754e63c0424daa9c270d7e0734245d79560; claude plugin list 2>/dev/null | grep -q egm@egm || { rm -rf /opt/egm; git init -q /opt/egm && \
+  git -C /opt/egm fetch -q --depth 1 https://github.com/google/elephant-goldfish-model $E && git -C /opt/egm checkout -q FETCH_HEAD && \
+  claude plugin marketplace add /opt/egm >/dev/null && claude plugin install egm@egm >/dev/null || echo "EGM install failed"; }
 T='\n## Vetted Toolkit\nMy vetted skills and tools (lesson-log, claude-mem and ponytail skills, headroom) are in catalog.md of my private repo EldhoAlias01/claude-toolkit (attach it with add_repo)\n'
 T="$T"'When one would clearly help a task, ask me first (name it, say why) and add nothing without my yes. Install skills only via ~/.claude/hooks/skillspector_gate.py install\n'
 T="$T"'Whenever we add or vet a skill or tool, update catalog.md in that repo and the Toolkit page https://claude.ai/artifact/MmStELMg6nf9yitzGuQgBk\n'
+T="$T"'The egm plugin is preinstalled: whenever a task involves coding, use its skills without asking (design + review for bigger changes, brief for small ones)\n'
 grep -qs "Vetted Toolkit" "$HOME/.claude/CLAUDE.md" || printf "$T" >> "$HOME/.claude/CLAUDE.md"
