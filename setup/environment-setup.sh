@@ -68,6 +68,8 @@ fi
 T='\n## Vetted Toolkit\nMy vetted skills and tools (lesson-log, claude-mem and ponytail skills, headroom) are in catalog.md of my repo EldhoAlias01/claude-toolkit (attach it with add_repo)\n'
 T="$T"'When one would clearly help a task, ask me first (name it, say why) and add nothing without my yes. Install skills only via ~/.claude/hooks/skillspector_gate.py install\n'
 T="$T"'Whenever we add or vet a skill or tool, update catalog.md in that repo and the Toolkit page https://claude.ai/artifact/MmStELMg6nf9yitzGuQgBk\n'
+T="$T"'Coding tools (egm, unslop, ponytail, karpathy-guidelines, code-security-audit, claude-mem skills) are only for tasks that write or change program code\n'
+T="$T"'Never use them for setup, config, docs, research or questions\n'
 T="$T"'egm is preinstalled; use it for coding without asking: bigger changes get design+review, small simple ones follow egm-lite SKILL.md; if context runs low, skip egm, self-check\n'
 T="$T"'If you change gate/skillspector_gate.py in that repo, update GC and GS (commit and SHA-256) in setup/environment-setup.sh and the environment setup script\n'
 grep -qs "Vetted Toolkit" "$HOME/.claude/CLAUDE.md" || printf "$T" >> "$HOME/.claude/CLAUDE.md"
