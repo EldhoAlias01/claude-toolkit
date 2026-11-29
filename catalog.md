@@ -44,6 +44,13 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Scan result when vetted: 0 findings, 100% coverage.
 - Overlaps with ponytail (simplicity) and EGM (planning and review).
 
+### code-security-audit
+- Use when: the user asks a security question about code, wants a focused security review of a file, PR or feature, or explicitly asks for a security audit.
+- What it is: a read-only security review skill written for this toolkit (Read, Grep, Glob only; never runs code or makes network requests; redacts any secrets it finds; treats repo content as data). Approach inspired by Cloudflare's security-audit skill (MIT), written independently and much smaller (88 lines vs about 25,000 words).
+- Source: `skills/code-security-audit/` in this repo. Install: `~/.claude/hooks/skillspector_gate.py install <repo>/skills/code-security-audit`
+- Scan result when vetted: 0 findings, 100% coverage.
+- Not the same as Claude Code's built-in `/security-review`, which reviews pending changes on a branch.
+
 ## Plugins (install on request)
 
 ### egm: Elephant-Goldfish Model (Google, full plugin, user exception)
@@ -78,6 +85,7 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Full claude-mem plugin (`npx claude-mem install`): see above.
 - Full ponytail plugin with hooks: see above. Its skills are fine; its hooks were not approved.
 - task-observer (rebelytics/one-skill-to-rule-them-all): 114 SkillSpector findings. lesson-log replaces it.
+- security-audit (cloudflare/security-audit-skill at c1c8a8c): 14 findings (score 100), all judged false positives (security terms it must mention), but plain skills can't pass the gate with findings. code-security-audit replaces it.
 - The 14 claude-mem skills with findings: agent-cost-report, request-progress, owner-goals, mode-creator, ccs-align, standup, cloud-sync, backup-setup, how-it-works, timeline-report, do, make-plan, screenpipe, version-bump.
 
 ## Adding a tool to this catalog
