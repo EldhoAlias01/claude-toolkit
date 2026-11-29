@@ -37,6 +37,13 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Skills only: never install the full plugin (`/plugin install`, its hooks or statusline). The hooks run on every session and prompt and bypass the gate; the user chose skills only.
 - Note: the `ponytail` skill describes itself for "any coding task", so it may activate on its own. Mention this when offering it.
 
+### karpathy-guidelines
+- Use when: writing, reviewing or refactoring code, especially when the user wants careful, minimal, well-scoped changes.
+- What it is: 365 words of coding guidelines (think before coding, simplicity first, surgical changes, goal-driven execution). Text only: no scripts, hooks or network calls. Written by forrestchang, based on Andrej Karpathy's public comments; not by Karpathy.
+- Source: `https://github.com/multica-ai/andrej-karpathy-skills` at commit `2c606141936f1eeef17fa3043a72095b4765b9c2` (v1.0.0). Clone it, `git checkout` that commit, then run the gate installer on `skills/karpathy-guidelines`. Skill only; the plugin wrapper adds nothing.
+- Scan result when vetted: 0 findings, 100% coverage.
+- Overlaps with ponytail (simplicity) and EGM (planning and review).
+
 ## Plugins (install on request)
 
 ### egm: Elephant-Goldfish Model (Google, full plugin, user exception)
