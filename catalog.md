@@ -85,6 +85,7 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Full claude-mem plugin (`npx claude-mem install`): see above.
 - Full ponytail plugin with hooks: see above. Its skills are fine; its hooks were not approved.
 - task-observer (rebelytics/one-skill-to-rule-them-all): 114 SkillSpector findings. lesson-log replaces it.
+- Agent Reach (Panniantong/Agent-Reach at 8d9ecc1, v1.6.1): skipped by the user. Its skill scans clean, but the tool copies site logins (cookies) from the user's Chrome, installs a stealth browser and other unvetted tools, installs from the unpinned latest release, and its target sites are unreachable from cloud sessions. Use built-in web search and fetching for public pages instead.
 - security-audit (cloudflare/security-audit-skill at c1c8a8c): 14 findings (score 100), all judged false positives (security terms it must mention), but plain skills can't pass the gate with findings. code-security-audit replaces it.
 - The 14 claude-mem skills with findings: agent-cost-report, request-progress, owner-goals, mode-creator, ccs-align, standup, cloud-sync, backup-setup, how-it-works, timeline-report, do, make-plan, screenpipe, version-bump.
 
