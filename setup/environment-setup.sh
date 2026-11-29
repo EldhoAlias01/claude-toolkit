@@ -96,5 +96,5 @@ E=46933754e63c0424daa9c270d7e0734245d79560; claude plugin list 2>/dev/null | gre
 T='\n## Vetted Toolkit\nMy vetted skills and tools (lesson-log, claude-mem and ponytail skills, headroom) are in catalog.md of my private repo EldhoAlias01/claude-toolkit (attach it with add_repo)\n'
 T="$T"'When one would clearly help a task, ask me first (name it, say why) and add nothing without my yes. Install skills only via ~/.claude/hooks/skillspector_gate.py install\n'
 T="$T"'Whenever we add or vet a skill or tool, update catalog.md in that repo and the Toolkit page https://claude.ai/artifact/MmStELMg6nf9yitzGuQgBk\n'
-T="$T"'The egm plugin is preinstalled: whenever a task involves coding, use its skills without asking (design + review for bigger changes, brief for small ones)\n'
+T="$T"'egm is preinstalled; use it for coding without asking: bigger changes get design+review, small simple ones follow egm-lite SKILL.md; if context runs low, skip egm, self-check\n'
 grep -qs "Vetted Toolkit" "$HOME/.claude/CLAUDE.md" || printf "$T" >> "$HOME/.claude/CLAUDE.md"
