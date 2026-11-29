@@ -35,6 +35,17 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Skills only: never install the full plugin (`/plugin install`, its hooks or statusline). The hooks run on every session and prompt and bypass the gate; the user chose skills only.
 - Note: the `ponytail` skill describes itself for "any coding task", so it may activate on its own. Mention this when offering it.
 
+## Plugins (install on request)
+
+### egm: Elephant-Goldfish Model (Google, full plugin, user exception)
+- Use when: the user writes or reviews software design specs, wants fresh-eyes reviews of a document, or asks for EGM.
+- Contents: 8 skills (egm-bootstrap, egm-brainstorm, egm-draft, egm-drift-report, egm-lite, egm-resolve, egm-review, egm-review-loop). No hooks, no MCP servers. About 800 tokens added to every session.
+- Source: `google/elephant-goldfish-model` at commit `46933754e63c0424daa9c270d7e0734245d79560` (v0.1.1). "Not an officially supported Google product."
+- Scan result when vetted: 4 skills clean; egm-bootstrap (39), egm-review (32), egm-draft (30), egm-lite (7) flagged, all judged false positives (template comments, a config-path lookup, `disable-model-invocation`). The 10 agent prompt files were checked by hand: clean.
+- The user made an explicit exception to install the full plugin, because the clean skills don't work without the plugin's files.
+- Install (only when the user asks you to run it): `claude plugin marketplace add google/elephant-goldfish-model`, then check `git -C ~/.claude/plugins/marketplaces/egm rev-parse HEAD` equals the commit above. If it differs, stop and tell the user the plugin changed and needs a new scan. If it matches: `claude plugin install egm@egm`. It loads in the next session.
+- Known issue: its 10 reviewer agents did not register (`claude plugin details egm@egm` shows Agents (0)).
+
 ## Command-line tools (install on request)
 
 ### headroom
