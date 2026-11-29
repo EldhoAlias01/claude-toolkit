@@ -27,6 +27,14 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Source: npm package `claude-mem@17.0.2` (pinned). Fetch without running it: `npm pack claude-mem@17.0.2 --ignore-scripts` in a temp folder, `tar xzf` it, then run the gate installer on `package/plugin/skills/<name>` for each skill the user approves.
 - Never run `npx claude-mem install`: the full plugin was blocked (telemetry on by default, auto-update, unscanned hooks and worker). The user has not made an exception.
 
+### ponytail skills (6, skills only)
+- Use when: the user wants the simplest, shortest working solution, says "ponytail" or "simplest solution", complains about over-engineering, or wants a code review or whole-repo audit.
+- Skills: ponytail (minimal-change coding mode), ponytail-review (review a change), ponytail-audit (whole-repo audit), ponytail-debt (list deferred shortcuts), ponytail-gain, ponytail-help.
+- Source: `https://github.com/DietrichGebert/ponytail` at commit `ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10` (v5.3.3). Clone it, `git checkout` that commit, then run the gate installer on `skills/<name>` for each skill the user approves.
+- Scan result when vetted: 0 findings on all 6.
+- Skills only: never install the full plugin (`/plugin install`, its hooks or statusline). The hooks run on every session and prompt and bypass the gate; the user chose skills only.
+- Note: the `ponytail` skill describes itself for "any coding task", so it may activate on its own. Mention this when offering it.
+
 ## Command-line tools (install on request)
 
 ### headroom
@@ -36,6 +44,7 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 
 ## Blocked (do not offer)
 - Full claude-mem plugin (`npx claude-mem install`): see above.
+- Full ponytail plugin with hooks: see above. Its skills are fine; its hooks were not approved.
 - task-observer (rebelytics/one-skill-to-rule-them-all): 114 SkillSpector findings. lesson-log replaces it.
 - The 14 claude-mem skills with findings: agent-cost-report, request-progress, owner-goals, mode-creator, ccs-align, standup, cloud-sync, backup-setup, how-it-works, timeline-report, do, make-plan, screenpipe, version-bump.
 
