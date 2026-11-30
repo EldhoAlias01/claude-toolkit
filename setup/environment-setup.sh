@@ -73,3 +73,14 @@ T="$T"'Never use them for setup, config, docs, research or questions\n'
 T="$T"'egm is preinstalled; use it for coding without asking: bigger changes get design+review, small simple ones follow egm-lite SKILL.md; if context runs low, skip egm, self-check\n'
 T="$T"'If you change gate/skillspector_gate.py in that repo, update GC and GS (commit and SHA-256) in setup/environment-setup.sh and the environment setup script\n'
 grep -qs "Vetted Toolkit" "$HOME/.claude/CLAUDE.md" || printf "$T" >> "$HOME/.claude/CLAUDE.md"
+
+# 8. Coding skills, each fetched at a pinned commit and installed only through the scan gate (skipped if already present).
+SK="$HOME/.claude/skills"; TK=2122bc4c573f6dc580ea19ee137a753b31044df5; KG=2c606141936f1eeef17fa3043a72095b4765b9c2
+if [ ! -d "$SK/code-security-audit" ] || [ ! -d "$SK/lesson-log" ] || [ ! -d "$SK/make-plan" ] || [ ! -d "$SK/do" ] || [ ! -d "$SK/karpathy-guidelines" ]; then
+  W=$(mktemp -d); mkdir "$W/t" "$W/k"
+  (git -C "$W/t" init -q && git -C "$W/t" fetch -q --depth 1 https://github.com/EldhoAlias01/claude-toolkit $TK && git -C "$W/t" checkout -q FETCH_HEAD) || echo "toolkit skills fetch failed"
+  (git -C "$W/k" init -q && git -C "$W/k" fetch -q --depth 1 https://github.com/multica-ai/andrej-karpathy-skills $KG && git -C "$W/k" checkout -q FETCH_HEAD) || echo "karpathy fetch failed"
+  for s in code-security-audit lesson-log make-plan do; do [ -d "$SK/$s" ] || { [ -d "$W/t/skills/$s" ] && "$G" install "$W/t/skills/$s" || echo "$s not installed"; }; done
+  [ -d "$SK/karpathy-guidelines" ] || { [ -d "$W/k/skills/karpathy-guidelines" ] && "$G" install "$W/k/skills/karpathy-guidelines" || echo "karpathy-guidelines not installed"; }
+  rm -rf "$W"
+fi
