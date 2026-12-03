@@ -62,6 +62,14 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Scan result when vetted: 0 findings each (do's "Nothing destructive without asking" was reworded to "Ask first before anything destructive" after the phrase triggered a finding).
 - Coding tools: only for tasks that write or change program code (standup only reads, but is still a coding tool).
 
+### ECC skills (4, picked from the 152 that scanned clean)
+- llm-trading-agent-security: security review for agents with wallet or trade authority (spend limits, pre-send simulation, circuit breakers, key handling). Use on trading-bot code such as hermes-trading.
+- latency-critical-systems: measure and fix p50/p95/p99 latency and data freshness in market-data feeds, dashboards, queues and caches.
+- error-handling: typed errors, retries, circuit breakers and user-facing error messages in TypeScript, Python and Go.
+- conventional-commit-review: reviews staged changes and drafts a Conventional Commits message.
+- Source: `affaan-m/ECC` at commit `4adeee6732a12d1540f49a4d50a38ce8c97f9a53`, `skills/<name>`. Clone it, `git checkout` that commit, then run the gate installer on each. Single files, no ECC scripts or MCP needed.
+- Scan result when vetted: 0 findings each. Coding tools only.
+
 ## Plugins (install on request)
 
 ### egm: Elephant-Goldfish Model (Google, full plugin, user exception)
