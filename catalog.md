@@ -62,6 +62,14 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Scan result when vetted: 0 findings each (do's "Nothing destructive without asking" was reworded to "Ask first before anything destructive" after the phrase triggered a finding).
 - Coding tools: only for tasks that write or change program code (standup only reads, but is still a coding tool).
 
+### time-machine (adapted from trader-timemachine; not installed, kept for later)
+- Use when: a future Hermes backtest or an "if I enter now, what happens by the close" check on saved 5-minute candles. A Monte Carlo replay (10,000 runs, seed 19) of the rest of the session from past same-time-of-day bars, stop checked before target, results in R-multiples, plus a replay of an opening-range rule on every past session.
+- What changed from the original: offline only. The Yahoo download and the file-writing option were removed, so it opens no network connection and writes no file; it reads a saved chart JSON given with `--chart`. References to the other pack skills (budget, broker, etc.) were removed, one dynamic lookup made explicit, SKILL.md rewritten. With the upstream test fixture it prints the same numbers as the upstream README.
+- Limits: bars treated as independent, no costs or slippage, small sample. Research only; it never places orders. Not for `src/` as it stands (a script), the idea is for a future backtest module.
+- Source: `skills/time-machine/` in this repo. Adapted from `Jakeschincariol/day-trader-skill` `trader-timemachine` at commit `3d0f4ef` (MIT), credit in `NOTICE`.
+- Scan result when vetted: SkillSpector 0 findings, risk 0 (the original had 1 HIGH false positive, 1 MEDIUM and 1 LOW; the first cleaned copy had 2 HIGH for undeclared network and file writes, fixed by removing those features rather than widening `allowed-tools`).
+- Coding tool (research code): only for tasks that write or change program code. Install on request via the gate.
+
 ### ECC skills (4, picked from the 152 that scanned clean)
 - llm-trading-agent-security: security review for agents with wallet or trade authority (spend limits, pre-send simulation, circuit breakers, key handling). Use on trading-bot code such as hermes-trading.
 - latency-critical-systems: measure and fix p50/p95/p99 latency and data freshness in market-data feeds, dashboards, queues and caches.
