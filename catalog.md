@@ -78,6 +78,23 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Source: `affaan-m/ECC` at commit `4adeee6732a12d1540f49a4d50a38ce8c97f9a53`, `skills/<name>`. Clone it, `git checkout` that commit, then run the gate installer on each. Single files, no ECC scripts or MCP needed.
 - Scan result when vetted: 0 findings each. Coding tools only.
 
+### Financial-services skills (6, picked from the 55 that scanned clean)
+- thesis-tracker: keep and update the reasons for each position or watchlist name; checks if a thesis still holds.
+- catalyst-calendar: upcoming earnings dates, conferences, launches, regulatory and macro events for a list of stocks.
+- idea-generation: stock screens and thematic sweeps for new long and short ideas.
+- earnings-preview: before a company reports, bull and bear scenarios and the numbers to watch.
+- morning-note: a short daily note on overnight news, key events and trade ideas.
+- sector-overview: an industry landscape report with key players and trends.
+- Source: `anthropics/financial-services` at commit `18162e3` (Apache-2.0); thesis-tracker and catalyst-calendar from `plugins/vertical-plugins/equity-research/skills/`, idea-generation and sector-overview from `plugins/agent-plugins/market-researcher/skills/`, earnings-preview and morning-note from `plugins/agent-plugins/earnings-reviewer/skills/`. Clone, check out that commit, then run the gate installer on each. Single instruction files, no scripts; they need no paid data service and work with web search, the user's Interactive Brokers and Quiver Quant connectors, and what the user provides.
+- Scan result when vetted: 0 findings each. Research tools, not coding tools. Analysis only; they never place orders.
+
+### ibkr-option-vol and ibkr-fx-carry (adapted from anthropics/financial-services)
+- ibkr-option-vol: implied vs realized volatility, skew, term structure and Greeks for one underlying, using Interactive Brokers data.
+- ibkr-fx-carry: FX carry from CME currency futures against spot, checked with central bank rates, and a carry-to-vol ratio from realized and futures-option implied vol.
+- What changed from the originals (option-vol-analysis and fx-carry-trade, which need a paid LSEG subscription): use Interactive Brokers tools instead of LSEG; read-only, never call order, alert or watchlist tools.
+- Source: `skills/ibkr-option-vol/`, `skills/ibkr-fx-carry/` in this repo, with credit in each file.
+- Scan result when vetted: 0 findings each. Research tools, not coding tools. Need the Interactive Brokers connector.
+
 ## Plugins (install on request)
 
 ### egm: Elephant-Goldfish Model (Google, full plugin, user exception)
@@ -122,6 +139,7 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - task-observer (rebelytics/one-skill-to-rule-them-all): 114 SkillSpector findings. lesson-log replaces it.
 - Agent Reach (Panniantong/Agent-Reach at 8d9ecc1, v1.6.1): skipped by the user. Its skill scans clean, but the tool copies site logins (cookies) from the user's Chrome, installs a stealth browser and other unvetted tools, installs from the unpinned latest release, and its target sites are unreachable from cloud sessions. Use built-in web search and fetching for public pages instead.
 - ECC full plugin (affaan-m/ECC at 4adeee6, v2.2.3): blocked. 328 skills (about 25,000 tokens of descriptions per session, crowding the user's own skills), 28 hooks on by default, a Chrome DevTools MCP server. SkillSpector reached 224 skills: 153 clean, 70 flagged (4 critical, 8 high), 104 not scanned (safety limit). Individual clean skills can be vetted and installed one at a time on request.
+- anthropics/financial-services plugins (at 18162e3): not installed as plugins. 19 plugins, 64 distinct skills: 55 clean, 9 flagged (high: initiating-coverage, ppt-template-creator, skill-creator; medium or low: dcf-model, lbo-model, 3-statement-model, audit-xls, ib-check-deck, earnings-analysis), so 8 plugins that contain them are blocked. No active hooks. About 13 MCP servers for paid data services (FactSet, LSEG, S&P/Kensho, PitchBook, Morningstar, Moody's and others). Clean skills can be installed one at a time on request (see above).
 - security-audit (cloudflare/security-audit-skill at c1c8a8c): 14 findings (score 100), all judged false positives (security terms it must mention), but plain skills can't pass the gate with findings. code-security-audit replaces it.
 - The 11 claude-mem skills with findings that can't be made usable here: agent-cost-report, request-progress, owner-goals, mode-creator, ccs-align, cloud-sync, backup-setup, how-it-works, timeline-report (all manage or read claude-mem's own memory or worker), screenpipe (needs the Screenpipe desktop app) and version-bump (claude-mem's own repo only). make-plan, do and standup were adapted instead (see above).
 
