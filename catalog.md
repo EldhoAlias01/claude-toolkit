@@ -106,6 +106,16 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Each comes with a Python calculator script (numpy; volatility-modeling and forward-risk also need scipy, so `pip install scipy` first after asking). The scripts were checked: no network, no subprocesses, no file writes.
 - Scan result when vetted: 0 findings each. Research tools, not coding tools. Use with Interactive Brokers price history and positions.
 
+### ml4t trading-code skills (13, picked from the 60 that scanned clean)
+- Traps: ml4t-lookahead-bias, ml4t-data-leakage, ml4t-backtest-overfitting, ml4t-transaction-costs.
+- Honest testing: ml4t-walk-forward-cv, ml4t-purging-embargo, ml4t-deflated-sharpe.
+- Backtesting: ml4t-cost-model, ml4t-run-backtest.
+- Risk: ml4t-kill-switch, ml4t-position-sizing.
+- Going live: ml4t-live-trading, ml4t-monitoring-alerting.
+- Use when: writing or reviewing trading-strategy, backtest or live-trading code, such as hermes-trading. General patterns; they mention the book's ml4t libraries only as examples.
+- Source: `ml4t/skills` at commit `649077d` (Apache-2.0), companion to Stefan Jansen's Machine Learning for Trading, 3rd edition. Folders: `concepts/`, `validation/`, `backtest/`, `portfolio/`, `production/` + skill name. Clone, check out that commit, then run the gate installer on each. Do not use its `scripts/install.sh`: it copies every skill into `~/.claude/skills`, past the gate. Plain Markdown, no scripts. Each lists file patterns (`paths:`) that can switch it on while editing matching files.
+- Scan result when vetted: 0 findings each. Coding tools: only for tasks that write or change program code.
+
 ## Plugins (install on request)
 
 ### egm: Elephant-Goldfish Model (Google, full plugin, user exception)
@@ -153,6 +163,8 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - anthropics/financial-services plugins (at 18162e3): not installed as plugins. 19 plugins, 64 distinct skills: 55 clean, 9 flagged (high: initiating-coverage, ppt-template-creator, skill-creator; medium or low: dcf-model, lbo-model, 3-statement-model, audit-xls, ib-check-deck, earnings-analysis), so 8 plugins that contain them are blocked. No active hooks. About 13 MCP servers for paid data services (FactSet, LSEG, S&P/Kensho, PitchBook, Morningstar, Moody's and others). Clean skills can be installed one at a time on request (see above).
 - JoelLewis/finance_skills plugins (at 90a62e2, MIT): not installed as plugins. 91 skills in 7 plugins, aimed mostly at advisory firms and broker back offices: 64 clean, 27 flagged (10 high, mostly AE1, where the scanner could not fully read a long bundled script). Every plugin but data-integration has flagged skills, including core, which the others depend on. No hooks or MCP servers; its install.sh skips the gate. Clean skills can be installed one at a time on request (see above).
 - FinceptTerminal (Fincept-Corporation/FinceptTerminal at cb5f4c7, v4.5.4, AGPL-3.0): skipped by the user. A C++/Qt desktop trading terminal, not Claude skills, so nothing to scan. Its built-in MCP server listens only on 127.0.0.1 on the user's own computer while the app is open, so cloud sessions can't reach it. The server can click and type in the app, run its Python scripts and reach a connected broker; its Auto mode turns off the confirmations for orders, money moves and deletions. If ever used locally: look-only mode, no Auto mode, no live broker. The IBKR and Quiver connectors plus the finance skills above cover the same research.
+- stefan-jansen/machine-learning-for-trading (at a6b773e, MIT): skipped. Book code (27 chapters of notebooks, nine case studies), no skills, plugins or MCP. Its companion `ml4t/skills` is listed above.
+- ml4t/skills `data/fetch-data` (at 649077d): blocked, 1 HIGH (AR2) and 1 MEDIUM (EA2) finding. The other 47 clean ml4t skills were not picked (agent design, feature stores, factor research) and can be vetted on request.
 - security-audit (cloudflare/security-audit-skill at c1c8a8c): 14 findings (score 100), all judged false positives (security terms it must mention), but plain skills can't pass the gate with findings. code-security-audit replaces it.
 - The 11 claude-mem skills with findings that can't be made usable here: agent-cost-report, request-progress, owner-goals, mode-creator, ccs-align, cloud-sync, backup-setup, how-it-works, timeline-report (all manage or read claude-mem's own memory or worker), screenpipe (needs the Screenpipe desktop app) and version-bump (claude-mem's own repo only). make-plan, do and standup were adapted instead (see above).
 
