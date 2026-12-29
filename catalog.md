@@ -95,6 +95,17 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Source: `skills/ibkr-option-vol/`, `skills/ibkr-fx-carry/` in this repo, with credit in each file.
 - Scan result when vetted: 0 findings each. Research tools, not coding tools. Need the Interactive Brokers connector.
 
+### finance_skills risk and performance skills (6, picked from the 64 that scanned clean)
+- bet-sizing: Kelly criterion, fractional Kelly and volatility-scaled position sizing.
+- historical-risk: realized volatility estimators, drawdowns, historical VaR and downside risk.
+- volatility-modeling: EWMA and GARCH volatility forecasts, implied vs realized, term structure.
+- forward-risk: parametric and Monte Carlo VaR, Expected Shortfall, stress tests.
+- performance-metrics: Sharpe, Sortino, Calmar, Omega, Information Ratio, capture ratios.
+- return-calculations: time-weighted and money-weighted returns, CAGR, annualizing (performance-metrics refers to it).
+- Source: `JoelLewis/finance_skills` at commit `90a62e2` (MIT); `plugins/wealth-management/skills/<name>` for the first five, `plugins/core/skills/return-calculations`. Clone, check out that commit, then run the gate installer on each. Do not use its `install.sh`: it links skills straight into `.claude/skills/`, past the gate.
+- Each comes with a Python calculator script (numpy; volatility-modeling and forward-risk also need scipy, so `pip install scipy` first after asking). The scripts were checked: no network, no subprocesses, no file writes.
+- Scan result when vetted: 0 findings each. Research tools, not coding tools. Use with Interactive Brokers price history and positions.
+
 ## Plugins (install on request)
 
 ### egm: Elephant-Goldfish Model (Google, full plugin, user exception)
@@ -140,6 +151,7 @@ then clone it as that tool's result says. Skill sources below are paths inside t
 - Agent Reach (Panniantong/Agent-Reach at 8d9ecc1, v1.6.1): skipped by the user. Its skill scans clean, but the tool copies site logins (cookies) from the user's Chrome, installs a stealth browser and other unvetted tools, installs from the unpinned latest release, and its target sites are unreachable from cloud sessions. Use built-in web search and fetching for public pages instead.
 - ECC full plugin (affaan-m/ECC at 4adeee6, v2.2.3): blocked. 328 skills (about 25,000 tokens of descriptions per session, crowding the user's own skills), 28 hooks on by default, a Chrome DevTools MCP server. SkillSpector reached 224 skills: 153 clean, 70 flagged (4 critical, 8 high), 104 not scanned (safety limit). Individual clean skills can be vetted and installed one at a time on request.
 - anthropics/financial-services plugins (at 18162e3): not installed as plugins. 19 plugins, 64 distinct skills: 55 clean, 9 flagged (high: initiating-coverage, ppt-template-creator, skill-creator; medium or low: dcf-model, lbo-model, 3-statement-model, audit-xls, ib-check-deck, earnings-analysis), so 8 plugins that contain them are blocked. No active hooks. About 13 MCP servers for paid data services (FactSet, LSEG, S&P/Kensho, PitchBook, Morningstar, Moody's and others). Clean skills can be installed one at a time on request (see above).
+- JoelLewis/finance_skills plugins (at 90a62e2, MIT): not installed as plugins. 91 skills in 7 plugins, aimed mostly at advisory firms and broker back offices: 64 clean, 27 flagged (10 high, mostly AE1, where the scanner could not fully read a long bundled script). Every plugin but data-integration has flagged skills, including core, which the others depend on. No hooks or MCP servers; its install.sh skips the gate. Clean skills can be installed one at a time on request (see above).
 - security-audit (cloudflare/security-audit-skill at c1c8a8c): 14 findings (score 100), all judged false positives (security terms it must mention), but plain skills can't pass the gate with findings. code-security-audit replaces it.
 - The 11 claude-mem skills with findings that can't be made usable here: agent-cost-report, request-progress, owner-goals, mode-creator, ccs-align, cloud-sync, backup-setup, how-it-works, timeline-report (all manage or read claude-mem's own memory or worker), screenpipe (needs the Screenpipe desktop app) and version-bump (claude-mem's own repo only). make-plan, do and standup were adapted instead (see above).
 
